@@ -1,83 +1,55 @@
-# Modern AI with Unsloth.ai 
+# LLM Fine-Tuning with Unsloth
 
-This repository contains five Google Colab notebooks demonstrating different Modern AI workflows using Unsloth.ai.  
-Each notebook includes:
-- A complete run  
-- Dataset + code explanation  
-- A YouTube walkthrough video  
+Five notebooks that walk through the main ways to train and adapt a small language model, using **[Unsloth](https://unsloth.ai)** for fast, memory-efficient training on a single Colab GPU.
 
----
+| # | Technique | What it covers |
+|---|---|---|
+| 1 | **Full fine-tuning** | Updating all weights of SmolLM2-135M on a chat/coding dataset |
+| 2 | **LoRA fine-tuning** | Parameter-efficient training of the same model with low-rank adapters |
+| 3 | **Preference-based RL** | Training on `prompt` / `chosen` / `rejected` pairs, RLHF-style |
+| 4 | **GRPO reasoning training** | Group Relative Policy Optimization to improve step-by-step reasoning |
+| 5 | **Continued pretraining** | Extending a base model to a new language or domain |
 
-## ✅ Colab 1 — Full Finetuning (SmolLM2-135M)
-
-**Description:**  
-Full finetuning of the smollm2-135M model on a chat or coding dataset.  
-Includes chat templates, input formatting, training parameters, and evaluation.
-
-**Colab Notebook:**  
-👉 https://colab.research.google.com/drive/1doJ0bfPEusTuhUE58Tx4T6LPqnsXbjbF?usp=sharing
+**Tech:** Python · PyTorch · Hugging Face Transformers · TRL · Unsloth · LoRA / PEFT · Google Colab (GPU)
 
 ---
 
-## ✅ Colab 2 — LoRA Finetuning (SmolLM2-135M)
+## 1. Full fine-tuning (SmolLM2-135M)
 
-**Description:**  
-LoRA parameter-efficient finetuning using the same dataset as Colab 1.  
-Shows LoRA configuration, rank, alpha, dropout, merging, and inference.
+Full fine-tuning of SmolLM2-135M on a chat or coding dataset: chat templates, input formatting, training parameters, and evaluation.
 
-**Colab Notebook:**  
-👉 https://colab.research.google.com/drive/18Pjr2Wo5I5ZuYKpjqCEPK3JpxKKhidMY?usp=sharing
+[Open in Colab](https://colab.research.google.com/drive/1doJ0bfPEusTuhUE58Tx4T6LPqnsXbjbF?usp=sharing)
 
----
+## 2. LoRA fine-tuning (SmolLM2-135M)
 
-## ✅ Colab 3 — Reinforcement Learning (Preference Dataset)
+Parameter-efficient fine-tuning with LoRA on the same dataset as notebook 1, so the two approaches can be compared: rank, alpha, dropout, merging adapters, and inference.
 
-**Description:**  
-Reinforcement learning using a dataset containing `prompt`, `chosen`, and `rejected` responses.  
-Demonstrates RLHF-style training and behavior improvement.
+[Open in Colab](https://colab.research.google.com/drive/18Pjr2Wo5I5ZuYKpjqCEPK3JpxKKhidMY?usp=sharing)
 
-**Colab Notebook:**  
-👉 https://colab.research.google.com/drive/1sRI0rp_zxLRwH2WAVZMODoI7F7Nk4EjX?usp=sharing
+## 3. Reinforcement learning with preference data
 
----
+Training on a dataset of prompts with a preferred (`chosen`) and a worse (`rejected`) response, so the model learns which answers people prefer.
 
-## ✅ Colab 4 — GRPO Reasoning Training
+[Open in Colab](https://colab.research.google.com/drive/1sRI0rp_zxLRwH2WAVZMODoI7F7Nk4EjX?usp=sharing)
 
-**Description:**  
-Training a reasoning model using GRPO (Group Relative Policy Optimization).  
-Uses problem-only datasets and multiple candidate answers with group scoring.
+## 4. GRPO reasoning training
 
-**Colab Notebook:**  
-👉 https://colab.research.google.com/drive/16zcn-BjCOjlQA00aIz_0GiMSsB5Ws3NB?usp=sharing
+Training a reasoning model with GRPO (Group Relative Policy Optimization): the model generates several candidate answers per problem, and each is scored relative to the group.
 
----
+[Open in Colab](https://colab.research.google.com/drive/16zcn-BjCOjlQA00aIz_0GiMSsB5Ws3NB?usp=sharing)
 
-## ✅ Colab 5 — Continued Pretraining (New Language / Domain)
+## 5. Continued pretraining (new language / domain)
 
-**Description:**  
-Continued pretraining of the base model on a new language or domain dataset.  
-Demonstrates tokenizer behavior, extended vocabulary learning, and inference.
+Continued pretraining of a base model on new-language or new-domain text: tokenizer behavior, learning new vocabulary, and inference before vs. after.
 
-**Colab Notebook:**  
-👉 https://colab.research.google.com/drive/1U2D0teeGbIJ68RZSe_MYlmjV38aYLmId?usp=sharing
-
+[Open in Colab](https://colab.research.google.com/drive/1U2D0teeGbIJ68RZSe_MYlmjV38aYLmId?usp=sharing)
 
 ---
 
-## 🎥 Demo Video
+## Running the notebooks
 
-**YouTube:** https://youtu.be/m-kIaIfKcL0
+Open any notebook in Google Colab, select a GPU runtime (**Runtime → Change runtime type → T4 GPU**), and run all cells. Unsloth is installed in the first cell.
 
 ---
-## ✅ Summary
 
-This project demonstrates the complete modern LLM development workflow using Unsloth.ai:
-- Full finetuning  
-- LoRA finetuning  
-- RLHF with preference data  
-- GRPO reasoning optimization  
-- Continued pretraining for new domains  
-
-Each notebook includes a video walkthrough showing the code, datasets, and outputs.
-
-
+Built for CMPE 297 (Special Topics), MS Software Engineering, San José State University, following Unsloth's training workflows.
