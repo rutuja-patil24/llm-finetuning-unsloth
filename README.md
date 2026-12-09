@@ -52,4 +52,8 @@ Open any notebook in Google Colab, select a GPU runtime (**Runtime → Change ru
 
 ---
 
+🔗 **See also:** [llm-finetuning-dpo-orpo-ollama](https://github.com/rutuja-patil24/llm-finetuning-dpo-orpo-ollama): fine-tuning for chat, coding, sentiment and summarization, DPO/ORPO preference alignment, and export to Ollama
+
+---
+
 Built for CMPE 297 (Special Topics), MS Software Engineering, San José State University, following Unsloth's training workflows.
